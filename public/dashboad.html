@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Employee Management System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== LOGIN PAGE ===== -->
+<div id="loginPage">
+  <div class="login-box">
+    <h2>🔐 Login</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <p id="errorMsg"></p>
+    <p style="font-size:12px;color:#888;">Demo: admin / admin</p>
+  </div>
+</div>
+
+<!-- ===== DASHBOARD ===== -->
+<div id="mainDashboard">
+
+<div class="topbar">
+  <div class="logo">👥 Employee Management System</div>
+  <div class="top-actions">
+    <button class="add-btn" onclick="showAddModal('employee')">+ Add Employee</button>
+    <input type="text" placeholder="Search employees..." id="searchInput">
+    <button class="add-btn" onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <a class="active" onclick="showSection('dashboard',this)">Dashboard</a>
+  <a onclick="showSection('employees',this)">Employees</a>
+  <a onclick="showSection('departments',this)">Departments</a>
+  <a onclick="showSection('positions',this)">Positions</a>
+  <a onclick="showSection('salaries',this)">Salaries</a>
+  <a onclick="showSection('settings',this)">Settings</a>
+</div>
+;
+<!-- CONTENT -->
+<div class="content">
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="section active">
+  <h2>📊 Dashboard</h2>
+  <div class="cards">
+    <div class="card blue"><p>Total Employees</p><h1 id="totalEmployees">0</h1></div>
+    <div class="card green"><p>Active Employees</p><h1 id="activeEmployees">0</h1></div>
+    <div class="card orange"><p>Departments</p><h1 id="totalDepartments">0</h1></div>
+    <div class="card purple"><p>Positions</p><h1 id="totalPositions">0</h1></div>
+  </div>
+</div>
+
+<!-- EMPLOYEES -->
+<div id="employees" class="section">
+  <h2>👤 Employees</h2>
+  <table class="table" id="employeeTable">
+    <thead>
+      <tr>
+        <th>ID</th><th>Name</th><th>Department</th><th>Position</th>
+        <th>Email</th><th>Phone</th><th>Status</th><th>Actions</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<!-- DEPARTMENTS -->
+<div id="departments" class="section">
+  <h2>🏢 Departments</h2>
+  <div style="text-align:right">
+    <button class="add-btn" onclick="showAddModal('department')">+ Add Department</button>
+  </div>
+  <table class="table" id="departmentTable">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Total Employees</th>
+        <th>Total Salary</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<!-- POSITIONS -->
+<div id="positions" class="section">
+  <h2>📌 Positions</h2>
+  <div style="text-align:right">
+    <button class="add-btn" onclick="showAddModal('position')">+ Add Position</button>
+  </div>
+  <table class="table" id="positionTable">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Department</th>
+        <th>Salary</th>
+        <th>Level</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<!-- SALARIES -->
+<div id="salaries" class="section">
+  <h2>💰 Salaries</h2>
+  <div style="text-align:right">
+    <button class="add-btn" onclick="showAddModal('salary')">+ Add Salary</button>
+  </div>
+  <table class="table" id="salaryTable">
+    <thead>
+      <tr><th>Employee</th><th>Position</th><th>Salary</th><th>Actions</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<!-- SETTINGS -->
+<div id="settings" class="section">
+  <h2>⚙ Settings</h2>
+  <div class="box">
+    <label>Company Name</label><br><br>
+    <input type="text" id="companyName"><br><br>
+    <button class="add-btn" onclick="saveSettings()">Save Settings</button>
+  </div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ===== MODAL ===== -->
+<div id="addModal" class="modal">
+  <div class="modal-content">
+    <h3 id="modalTitle"></h3>
+    <input type="text" id="modalInput">
+    <input type="text" id="empEmail" placeholder="Email" style="display:none">
+    <input type="text" id="empPhone" placeholder="Phone" style="display:none">
+    <input type="text" id="empPosition" placeholder="Position" style="display:none">
+    <input type="number" id="salaryAmount" placeholder="Salary Amount" style="display:none">
+    <select id="empStatusSelect" style="display:none">
+      <option>Active</option>
+      <option>Inactive</option>
+    </select>
+    <div class="modal-actions">
+      <button class="add-btn" onclick="addItem()">Save</button>
+      <button class="cancel-btn" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
